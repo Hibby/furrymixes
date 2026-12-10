@@ -24,7 +24,7 @@
 | Kittz | Mixcloud | https://www.mixcloud.com/kittz/ | https://bsky.app/profile/kittz.cool |
 | Koya | Mixcloud | https://www.mixcloud.com/koyapaws/ | https://bsky.app/profile/stickypa.ws |
 | Kyuro | Soundcloud | https://soundcloud.com/pupkyuro | |
-| Liamm | Mixcloud | https://www.mixcloud.com/dj-byksr/ | https://bsky.app/profile/liammthecat.bsky.social |
+| Liamm | Mixcloud | https://www.mixcloud.com/dj-byksr/ | https://bsky.app/profile/liamm.uk |
 | Mallard | Mixcloud | https://www.mixcloud.com/gryphonalpha/ | |
 | MeowMix (Kittz + Px duo) | Mixcloud | https://www.mixcloud.com/pixel_p1x3l/ | |
 | Nippy | Mixcloud | https://www.mixcloud.com/nipmint | https://bsky.app/profile/nipmint.bsky.social |
