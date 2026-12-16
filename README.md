@@ -68,7 +68,7 @@ Dubstep; Hard Dance; Disco & Funk; Breaks & Electronic; Pop & Open Format;
 Chill & Ambient; and Alternative & Other.
 
 The approved policy is [data/genre_taxonomy.json](data/genre_taxonomy.json), version
-1.3.0. It is shared by the importer and catalogue tooling. Edit its `mappings` to
+1.3.1. It is shared by the importer and catalogue tooling. Edit its `mappings` to
 assign exact source labels, `aliases` for equivalent labels, and `metadata` or
 `contextual` for labels that should not independently create categories. Matching
 ignores case and whitespace differences; it never matches substrings or guesses

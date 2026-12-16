@@ -2,10 +2,11 @@
 title: ""
 date: 2024-06-22T18:00:00+01:00
 artists: ["WORLDWIDEWOLF"]
-genres: ["House", "Techno","Breaks & Electronic", "Hard Dance"]
+genres: ["House", "Techno", "Hard Dance", "Breaks & Electronic"]
 embed:
   url: "https://soundcloud.com/worldwldewolf/worldwidewolf-fur-the-record-1"
   height: 400 # for soundcloud only
+original_genres: ["eurobeat", "Techno", "footwork", "juke", "nxc", "Breaks", "House", "nightcore", "euro"]
 ---
 
 <!-- One or two sentences on the set — venue, vibe, occasion. -->

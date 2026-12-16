@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "categories": {
     "House": "house",
     "Techno": "techno",
@@ -369,6 +369,16 @@
     "uwuaracha"
   ],
   "overrides": {
+    "https://soundcloud.com/worldwldewolf/worldwidewolf-fur-the-record-1": {
+      "mode": "replace",
+      "categories": [
+        "House",
+        "Techno",
+        "Hard Dance",
+        "Breaks & Electronic"
+      ],
+      "reason": "Site-owner classification for the Fur the Record 1 set: use Hard Dance instead of the Pop & Open Format fallback for this recording, while retaining House, Techno and Breaks & Electronic."
+    },
     "https://www.mixcloud.com/TeoTheHyena/yfsp-final-mix/": {
       "mode": "add",
       "categories": [
