@@ -173,6 +173,21 @@ class SiteTests(unittest.TestCase):
             ET.parse(self.build / 'genres' / slug / 'index.xml')
         ET.parse(self.build / 'index.xml')
 
+    def test_event_feeds_include_all_recordings_in_scope_not_subsections(self):
+        recordings = []
+        for page in self.pages:
+            if page['kind'] == 'page' and page['section'] == 'events':
+                _, data, _ = read_page(ROOT / page['path'])
+                if data.get('embed', {}).get('url'):
+                    recordings.append(urlsplit(page['permalink']).path)
+        for scope in ('/events/aroo/', '/events/aroo/2026-07/', '/events/'):
+            with self.subTest(scope=scope):
+                expected = [path for path in recordings if path.startswith(scope)]
+                self.assertTrue(expected)
+                feed = ET.parse(self.build / scope.lstrip('/') / 'index.xml')
+                links = [urlsplit(link.text).path for link in feed.findall('./channel/item/link')]
+                self.assertCountEqual(links, expected)
+
     def test_ignored_staging_cannot_create_taxonomy_and_public_unknown_fails_build(self):
         content = Path(self.temp.name) / 'fixture'
         shutil.copytree(ROOT / 'content/genres', content / 'genres', dirs_exist_ok=True)

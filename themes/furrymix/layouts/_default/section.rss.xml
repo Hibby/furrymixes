@@ -7,7 +7,11 @@
     {{ with .OutputFormats.Get "RSS" }}
       {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{ end }}
-    {{ range .Pages }}
+    {{ $pages := .Pages }}
+    {{ if eq .Section "events" }}
+      {{ $pages = where .RegularPagesRecursive.ByDate.Reverse "Params.embed.url" "ne" nil }}
+    {{ end }}
+    {{ range $pages }}
     <item>
       <title>{{ partial "set-title.html" . }}</title>
       <link>{{ .Permalink }}</link>
