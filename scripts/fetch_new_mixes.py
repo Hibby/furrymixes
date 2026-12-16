@@ -330,6 +330,15 @@ def known_artist_slugs():
 
 
 def resolve_artist_field(name, mix, artist_slugs):
+    source = urllib.parse.urlsplit(mix["url"])
+    account = source.path.strip("/").split("/", 1)[0].lower()
+    duo = ["double-o-7", "otterloser", "otomiru"]
+    if (source.hostname in ("mixcloud.com", "www.mixcloud.com")
+            and account in ("otterloser", "otomirumusic")
+            and set(duo) <= artist_slugs
+            and re.search(r"\bdouble[\s-]+[o0][\s-]*7\b",
+                          f"{mix['name']} {mix['slug']}", re.IGNORECASE)):
+        return duo
     # Shared MeowMix / Px Mixcloud account (pixel_p1x3l): split by mix name,
     # keyed off the mix URL rather than the ARTISTS.md name text since that
     # name includes a parenthetical, e.g. "MeowMix (Kittz + Px duo)".
@@ -337,11 +346,11 @@ def resolve_artist_field(name, mix, artist_slugs):
         text = f"{mix['name']} {mix['slug']}".lower()
         target = "meowmix" if "meowmix" in text else "px"
         if target in artist_slugs:
-            return target
+            return [target]
     slug = slugify(name)
     if slug in artist_slugs:
-        return slug
-    return name
+        return [slug]
+    return [name]
 
 
 # ---------------------------------------------------------------------------
@@ -393,7 +402,7 @@ def yaml_list(values):
     return "[" + ", ".join(json.dumps(v) for v in values) + "]"
 
 
-def build_stub(mix, artist_field, classification, title=""):
+def build_stub(mix, artists, classification, title=""):
     genres = classification["genres"]
     Taxonomy().check_categories(genres, allow_empty=True)
     description, tracklist = resolve_description_and_tracklist(mix)
@@ -402,7 +411,7 @@ def build_stub(mix, artist_field, classification, title=""):
     front += "embed:\n"
     front += f'  url: "{mix["url"]}"\n'
     front += f'date: {mix["created"] or ""}\n'
-    front += f'artists: {yaml_list([artist_field])}\n'
+    front += f'artists: {yaml_list(artists)}\n'
     front += f'genres: {yaml_list(genres)}\n'
     front += f'original_genres: {yaml_list(mix["tags"])}\n'
     if not genres:
@@ -512,20 +521,20 @@ def main():
                     extras["artwork_url"] = mix["artwork_url"]
                 mix.update(extras)
 
-            artist_field = resolve_artist_field(name, mix, artist_slugs)
+            artist_credit = resolve_artist_field(name, mix, artist_slugs)
 
             if is_demo(mix):
                 # Demo mixes aren't tied to an event; file them under
                 # uncategorised/mixes/ (mirrors content/events/mixes/), with
                 # the mix's own title and upload date rather than an event
                 # guess.
-                path = target_path(["mixes"], artist_field)
-                stub = build_stub(mix, artist_field, classification, title=mix["name"])
+                path = target_path(["mixes"], artist_credit[0])
+                stub = build_stub(mix, artist_credit, classification, title=mix["name"])
             else:
                 event, edition = guess_event_edition(mix, vocab)
                 subdir = [event, edition] if event else ["_unsorted"]
-                path = target_path(subdir, artist_field)
-                stub = build_stub(mix, artist_field, classification)
+                path = target_path(subdir, artist_credit[0])
+                stub = build_stub(mix, artist_credit, classification)
 
             print(f"  -> {path.relative_to(ROOT)}  ({mix['url']})")
             print(f"     genres: {classification['genres']}; unresolved: {classification['unresolved']}")

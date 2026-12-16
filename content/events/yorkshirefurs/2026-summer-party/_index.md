@@ -9,5 +9,5 @@ DJs were:
 
   * [DJ Acey Woofer]({{< relref "artists/acey" >}})
   * [Ziggy]({{< relref "artists/ziggy" >}})
-  * [ADA]({{< relref "artists/ada" >}})
+  * ADA
   * [Yunas]({{< relref "artists/yunas" >}})
