@@ -2,6 +2,7 @@
 <p class="breadcrumb"><a href="{{ "/genres/" | relURL }}">← Genres</a></p>
 {{ partial "page-header.html" . }}
 <p class="muted">{{ len .RegularPages }} recordings</p>
+{{ if gt (len .RegularPages) 0 }}{{ partial "random-mix-button.html" . }}{{ end }}
 <div class="prose">{{ .Content }}</div>
 <h2>Recordings</h2>
 {{ partial "set-list.html" (dict "page" . "sets" .RegularPages.ByDate.Reverse) }}

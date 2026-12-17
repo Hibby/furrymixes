@@ -5,6 +5,7 @@
 <div>
 {{ partial "page-header.html" . }}
 <p class="muted">{{ len .RegularPages }} recordings in the archive</p>
+{{ if gt (len .RegularPages) 0 }}{{ partial "random-mix-button.html" . }}{{ end }}
 {{ with .Params.socials }}
   <div class="badges">
     {{ range . }}<a class="badge" href="{{ .url }}">{{ .platform }}</a>{{ end }}

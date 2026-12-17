@@ -128,7 +128,8 @@ class SiteTests(unittest.TestCase):
 
     def test_lazy_cards_platforms_metadata_and_pagination(self):
         home = HTML((self.build / 'index.html').read_text())
-        self.assertEqual(len(home.buttons), 6)
+        # 6 play-toggle buttons (one per latest-sets card) + 1 random-mix button.
+        self.assertEqual(len(home.buttons), 7)
         self.assertFalse(home.frames)
         self.assertTrue(home.images)
         for image in home.images:
@@ -158,6 +159,22 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(any('/artists/' in link for link in parser.links))
             self.assertTrue(any('/genres/' in link for link in parser.links))
         self.assertEqual(platforms, {'Mixcloud', 'SoundCloud'})
+
+    def test_random_mix_button_scoped_to_pages_own_feed(self):
+        def random_mix_feed(path):
+            buttons = [b for b in HTML((self.build / path).read_text()).buttons if b.get('class') == 'button random-mix']
+            self.assertEqual(len(buttons), 1, path)
+            button = buttons[0]
+            self.assertIn('hidden', button)
+            feed_path = unquote(urlsplit(button['data-random-feed']).path).lstrip('/')
+            items = ET.parse(self.build / feed_path).findall('./channel/item')
+            self.assertTrue(items, path)
+            return feed_path
+
+        self.assertEqual(random_mix_feed('index.html'), 'index.xml')
+        self.assertEqual(random_mix_feed('artists/kittz/index.html'), 'artists/kittz/index.xml')
+        self.assertEqual(random_mix_feed('events/confuzzled/index.html'), 'events/confuzzled/index.xml')
+        self.assertEqual(random_mix_feed('genres/house/index.html'), 'genres/house/index.xml')
 
     def test_feeds_events_artists_and_staging_isolation(self):
         self.assertTrue((self.build / 'events/index.html').exists())

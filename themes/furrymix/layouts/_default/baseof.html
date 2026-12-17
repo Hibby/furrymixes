@@ -20,6 +20,11 @@
       <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
     {{ end }}
   {{ end }}
+  {{ with resources.Get "js/random-mix.js" }}
+    {{ with . | minify | fingerprint }}
+      <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+    {{ end }}
+  {{ end }}
   {{ if eq .Section "sets" }}
     {{ with resources.Get "js/infinite-sets.js" }}
       {{ with . | minify | fingerprint }}

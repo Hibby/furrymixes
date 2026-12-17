@@ -17,6 +17,7 @@
   {{ end }}
 {{ end }}
 {{ $sets := .RegularPagesRecursive.ByDate.Reverse }}
+{{ if gt (len $sets) 0 }}{{ partial "random-mix-button.html" . }}{{ end }}
 <h2>Recordings <span class="count">{{ len $sets }}</span></h2>
 {{ $artists := slice }}
 {{ range $sets }}

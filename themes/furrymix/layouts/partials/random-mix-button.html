@@ -1,0 +1,13 @@
+{{- /*
+  Random mix control. Renders only when the current page has an RSS
+  output format (home, event series/edition, artist/genre term pages
+  all do). Starts hidden: random-mix.js fetches the page's own feed,
+  reveals the button only if it found items, and picks a link at
+  click time so a static build never freezes the choice. Callers that
+  can be empty (artist/event pages) should guard the partial call
+  with a recordings-count check; home never needs to.
+*/ -}}
+{{- with .OutputFormats.Get "RSS" -}}
+<button type="button" class="button random-mix" hidden
+  data-random-feed="{{ .RelPermalink }}">Random mix</button>
+{{- end -}}
