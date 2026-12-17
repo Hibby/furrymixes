@@ -34,6 +34,7 @@
 | Liamm | Mixcloud | https://www.mixcloud.com/dj-byksr/ | https://bsky.app/profile/liamm.uk |
 | Mallard | Mixcloud | https://www.mixcloud.com/gryphonalpha/ | |
 | MeowMix (Kittz + Px duo) | Mixcloud | https://www.mixcloud.com/pixel_p1x3l/ | |
+| MUTTKUTZ | SoundCloud | https://soundcloud.com/muttkutz | |
 | neokai | Mixcloud | https://www.mixcloud.com/neokai/ | https://bsky.app/profile/neok.ai |
 | Nippy | Mixcloud | https://www.mixcloud.com/nipmint | https://bsky.app/profile/nipmint.bsky.social |
 | Otomiru | Mixcloud | https://www.mixcloud.com/otomirumusic/ |  |
