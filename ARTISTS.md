@@ -21,6 +21,7 @@
 | Drako | Mixcloud | https://www.mixcloud.com/drakodoge/ | https://bsky.app/profile/drakodoge.bsky.social |
 | Floppiest Dog | Mixcloud | https://www.mixcloud.com/Flopdotdog/ | https://bsky.app/profile/flop.dog |
 | Gale | Mixcloud | https://www.mixcloud.com/GaleTheAlpaca | https://bsky.app/profile/galethealpaca.bsky.social |
+| GOJII | Mixcloud | https://www.mixcloud.com/GOJIIMUSIC/ | https://bsky.app/profile/gojiimusic.bsky.social |
 | GNAW | Mixcloud | https://www.mixcloud.com/sabertoothdrake/ |  |
 | Hommy | Mixcloud | https://www.mixcloud.com/HommerSnopsis/ | https://bsky.app/profile/hommersnopsis.bsky.social |
 | Kaito | SoundCloud | https://soundcloud.com/fizzyteefs |  |
